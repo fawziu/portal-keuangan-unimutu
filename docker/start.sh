@@ -27,6 +27,11 @@ else
     fi
 fi
 
+# Clean channel_binding parameter from DB_URL if present (ensures compatibility across libpq versions)
+if [ -n "${DB_URL:-}" ]; then
+    export DB_URL="$(php -r '$u = getenv("DB_URL"); $u = str_replace(["&channel_binding=require", "?channel_binding=require&", "?channel_binding=require"], ["", "?", ""], $u); echo $u;')"
+fi
+
 # Run database migrations & idempotent initial seeder
 php artisan migrate --force
 php artisan db:seed --force
