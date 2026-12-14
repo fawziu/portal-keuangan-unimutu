@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 set -e
 
-PORT_TO_USE="${PORT:-80}"
+PORT_TO_USE="${PORT:-7860}"
 
-# Adapt Apache to listen on dynamic cloud PORT (Render / Railway / Fly)
-sed -ri "s/Listen 80/Listen ${PORT_TO_USE}/g" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:80>/<VirtualHost \*:${PORT_TO_USE}>/g" /etc/apache2/sites-available/000-default.conf
+# Adapt Apache if cloud platform passes a different PORT than 7860
+if [ "$PORT_TO_USE" != "7860" ]; then
+    sed -ri "s/Listen [0-9]+/Listen ${PORT_TO_USE}/g" /etc/apache2/ports.conf || true
+    sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost \*:${PORT_TO_USE}>/g" /etc/apache2/sites-available/000-default.conf || true
+fi
 
 # Ensure APP_KEY is a valid 32-byte AES-256-CBC key
 if [ -z "${APP_KEY:-}" ]; then
@@ -25,9 +27,6 @@ else
     fi
 fi
 
-# Create storage symlink if missing
-php artisan storage:link --force 2>/dev/null || php artisan storage:link || true
-
 # Run database migrations & idempotent initial seeder
 php artisan migrate --force
 php artisan db:seed --force
@@ -36,7 +35,5 @@ php artisan db:seed --force
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
-
-chown -R www-data:www-data storage bootstrap/cache
 
 exec apache2-foreground

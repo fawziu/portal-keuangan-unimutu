@@ -25,10 +25,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
-# Configure Apache DocumentRoot to Laravel's public/ directory
+# Configure Apache DocumentRoot to Laravel's public/ directory and default port 7860 (Hugging Face Spaces compatible)
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
+    && sed -ri -e 's/Listen 80/Listen 7860/g' /etc/apache2/ports.conf \
+    && sed -ri -e 's/<VirtualHost \*:80>/<VirtualHost *:7860>/g' /etc/apache2/sites-available/000-default.conf \
     && echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
 # Install Composer
@@ -40,16 +42,17 @@ WORKDIR /var/www/html
 COPY . .
 
 # Install production PHP dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN composer install --no-dev --optimize-autoloader --no-interaction \
+    && php artisan storage:link || true
 
 # Copy and normalize line endings for startup script
 COPY docker/start.sh /usr/local/bin/start.sh
 RUN sed -i 's/\r$//' /usr/local/bin/start.sh && chmod +x /usr/local/bin/start.sh
 
-# Ensure writable directories for Apache
-RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache
+# Ensure writable directories for both www-data and non-root cloud UIDs (e.g. Hugging Face UID 1000)
+RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache storage/logs bootstrap/cache /var/run/apache2 /var/lock/apache2 /var/log/apache2 \
+    && chmod -R a+rwX storage bootstrap/cache /var/run/apache2 /var/lock/apache2 /var/log/apache2 /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf
 
-EXPOSE 80
+EXPOSE 7860
 
 CMD ["/usr/local/bin/start.sh"]
