@@ -28,25 +28,9 @@
                 <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sidebar-bg);">
                     Akses Khusus Bendahara
                 </div>
-                <p style="font-size: 12.5px; color: var(--ink-muted); margin: 6px 0 8px;">
+                <p style="font-size: 12.5px; color: var(--ink-muted); margin: 6px 0 0;">
                     Portal keuangan ini dikhususkan hanya untuk <strong>Bendahara</strong> agar pengendalian kas, mutasi, rekonsiliasi, dan pelaporan terpusat pada satu otoritas.
                 </p>
-                <table class="demo-table">
-                    <thead>
-                        <tr>
-                            <th>Peran</th>
-                            <th>Email</th>
-                            <th>Kata Sandi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Bendahara</strong></td>
-                            <td><code>bendahara@umtb.ac.id</code></td>
-                            <td><code>password</code></td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
         </div>
 
@@ -66,7 +50,7 @@
                 @csrf
                 <div class="form-group">
                     <label for="email" class="form-label">Email Pengguna</label>
-                    <input type="email" id="email" name="email" class="form-control" value="{{ old('email', 'bendahara@umtb.ac.id') }}" required autofocus>
+                    <input type="email" id="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="Masukkan email Bendahara" required autofocus>
                 </div>
 
                 <div class="form-group">
