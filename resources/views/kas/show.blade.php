@@ -37,7 +37,7 @@
     </div>
     <div class="kpi-card {{ $isHost ? 'accent-host' : 'accent-lokal' }}">
         <div class="kpi-label">Saldo Terkini {{ $kas->nama }}</div>
-        <div class="kpi-value" style="color: var(--sidebar-bg);">{{ $fmt::rupiah($ledger['saldo_terkini']) }}</div>
+        <div class="kpi-value" style="color: var(--accent-cyan);">{{ $fmt::rupiah($ledger['saldo_terkini']) }}</div>
         <div class="kpi-note">Saldo otomatis: Awal + Kredit - Debet</div>
     </div>
 </div>
@@ -51,7 +51,7 @@
             </div>
         </div>
         <div class="card-body">
-            <form action="{{ route('kas.saldo-awal', $kas) }}" method="POST" class="filter-bar" style="margin-bottom: 0; background: #fff; padding: 0;">
+            <form action="{{ route('kas.saldo-awal', $kas) }}" method="POST" class="filter-bar" style="margin-bottom: 0; background: transparent; border: none; padding: 0;">
                 @csrf
                 @method('PATCH')
                 <div class="filter-item" style="max-width: 240px;">

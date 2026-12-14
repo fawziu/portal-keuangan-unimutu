@@ -25,7 +25,7 @@
     </div>
     <div class="kpi-card accent-umum">
         <div class="kpi-label">Saldo Akhir Periode</div>
-        <div class="kpi-value" style="color: var(--sidebar-bg);">{{ $fmt::rupiah($bku['saldo_akhir']) }}</div>
+        <div class="kpi-value" style="color: var(--accent-cyan);">{{ $fmt::rupiah($bku['saldo_akhir']) }}</div>
         <div class="kpi-note">Saldo berjalan akhir</div>
     </div>
 </div>

@@ -21,7 +21,7 @@
 
     <div class="kpi-card accent-umum">
         <div class="kpi-label">Total Kas Umum (Konsolidasi)</div>
-        <div class="kpi-value" style="color: var(--sidebar-bg);">{{ $fmt::rupiah($totalKonsolidasi) }}</div>
+        <div class="kpi-value" style="color: var(--accent-cyan);">{{ $fmt::rupiah($totalKonsolidasi) }}</div>
         <div class="kpi-note">Dropping internal tidak mengubah total gabungan kas</div>
     </div>
 </div>

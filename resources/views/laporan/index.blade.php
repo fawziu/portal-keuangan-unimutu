@@ -99,9 +99,9 @@
 
 {{-- Pratinjau Laporan --}}
 <div class="card">
-    <div class="card-header" style="background: #F9FBFA;">
+    <div class="card-header">
         <div>
-            <div style="font-size: 11.5px; font-weight: 700; color: var(--sidebar-bg); letter-spacing: 0.05em;">
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-cyan); letter-spacing: 0.05em;">
                 UNIVERSITAS MUHAMMADIYAH TELUK BINTUNI (UNIMUTU) &bull; PORTAL KEUANGAN
             </div>
             <h2 class="card-title" style="font-size: 18px; margin-top: 2px;">{{ $report['title'] }}</h2>

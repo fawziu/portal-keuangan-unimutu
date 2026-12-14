@@ -44,7 +44,7 @@
     </div>
     <div class="kpi-card accent-umum">
         <div class="kpi-label">Saldo Akhir Konsolidasi</div>
-        <div class="kpi-value" style="color: var(--sidebar-bg);">{{ $fmt::rupiah($rekap['grand_saldo_akhir']) }}</div>
+        <div class="kpi-value" style="color: var(--accent-cyan);">{{ $fmt::rupiah($rekap['grand_saldo_akhir']) }}</div>
         <div class="kpi-note">Posisi akhir gabungan kas</div>
     </div>
 </div>

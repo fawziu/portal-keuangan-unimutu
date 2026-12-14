@@ -36,7 +36,7 @@
 
     <div class="kpi-card accent-umum">
         <div class="kpi-label">Total Saldo Kas Umum (Konsolidasi)</div>
-        <div class="kpi-value" style="color: var(--sidebar-bg);">{{ $fmt::rupiah($totalKonsolidasi) }}</div>
+        <div class="kpi-value" style="color: var(--accent-cyan);">{{ $fmt::rupiah($totalKonsolidasi) }}</div>
         <div class="kpi-note">
             Gabungan Saldo Kas Host + Saldo Kas Lokal (Saldo awal: {{ $fmt::rupiah($totalSaldoAwal) }})
         </div>

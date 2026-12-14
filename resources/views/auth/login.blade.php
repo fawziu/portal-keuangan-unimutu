@@ -25,7 +25,7 @@
             </div>
 
             <div style="margin-top: 24px;">
-                <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sidebar-bg);">
+                <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-cyan);">
                     Akses Khusus Bendahara
                 </div>
                 <p style="font-size: 12.5px; color: var(--ink-muted); margin: 6px 0 0;">

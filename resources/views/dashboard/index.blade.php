@@ -15,7 +15,7 @@
     </div>
     <div style="text-align: right;">
         <div class="kpi-label">Total Saldo Kas Umum (Konsolidasi)</div>
-        <div class="kpi-value" style="color: var(--sidebar-bg); font-size: 24px;">
+        <div class="kpi-value" style="color: var(--accent-cyan); font-size: 24px;">
             {{ $fmt::rupiah($summary['saldo_kas_umum']) }}
         </div>
         <div class="kpi-note">Gabungan Saldo Kas Host + Saldo Kas Lokal</div>
@@ -25,25 +25,45 @@
 {{-- 4 KPI Utama --}}
 <section class="kpi-grid-4">
     <div class="kpi-card accent-debet">
-        <div class="kpi-label">TOTAL DEBET</div>
+        <div class="kpi-top">
+            <div class="kpi-label">TOTAL DEBET</div>
+            <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+            </div>
+        </div>
         <div class="kpi-value" style="color: var(--debet-color);">{{ $fmt::rupiah($summary['total_debet']) }}</div>
         <div class="kpi-note">Total pengeluaran operasional (uang keluar)</div>
     </div>
 
     <div class="kpi-card accent-kredit">
-        <div class="kpi-label">TOTAL KREDIT</div>
+        <div class="kpi-top">
+            <div class="kpi-label">TOTAL KREDIT</div>
+            <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+            </div>
+        </div>
         <div class="kpi-value" style="color: var(--kredit-color);">{{ $fmt::rupiah($summary['total_kredit']) }}</div>
         <div class="kpi-note">Total penerimaan dana (uang masuk)</div>
     </div>
 
     <div class="kpi-card accent-lokal">
-        <div class="kpi-label">SALDO KAS LOKAL</div>
+        <div class="kpi-top">
+            <div class="kpi-label">SALDO KAS LOKAL</div>
+            <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </div>
+        </div>
         <div class="kpi-value">{{ $fmt::rupiah($summary['saldo_kas_lokal']) }}</div>
         <div class="kpi-note">Kas operasional harian (bergerak)</div>
     </div>
 
     <div class="kpi-card accent-host">
-        <div class="kpi-label">SALDO KAS HOST</div>
+        <div class="kpi-top">
+            <div class="kpi-label">SALDO KAS HOST</div>
+            <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+        </div>
         <div class="kpi-value">{{ $fmt::rupiah($summary['saldo_kas_host']) }}</div>
         <div class="kpi-note">Rekening induk bank (tidak bergerak)</div>
     </div>
@@ -74,7 +94,7 @@
 
     <div class="flow-arrow">&rarr;</div>
 
-    <div class="flow-node" style="border-top: 3px solid var(--sidebar-bg);">
+    <div class="flow-node" style="border-top: 3px solid var(--accent-teal);">
         <div class="flow-node-title">3. KAS UMUM (Kontrol Konsolidasi)</div>
         <div class="flow-node-val num">{{ $fmt::rupiah($summary['saldo_kas_umum']) }}</div>
         <div class="flow-node-desc">Mengontrol gabungan Kas Host + Kas Lokal serta posisi keuangan menyeluruh.</div>
