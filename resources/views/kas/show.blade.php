@@ -162,6 +162,7 @@
                             </td>
                             @if($user && $user->canInputTransaksi())
                                 <td style="white-space: nowrap;">
+                                    <a href="{{ route('transaksi.kwitansi', $row) }}" class="btn btn-gold btn-sm">Kwitansi PDF</a>
                                     @if($row->transfer_id)
                                         <a href="{{ route('transfer.index') }}" class="btn btn-outline btn-sm">Lihat Dropping</a>
                                     @elseif($user->canManageKeuangan() || $row->user_id === $user->id)
@@ -171,8 +172,6 @@
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-debet btn-sm">Hapus</button>
                                         </form>
-                                    @else
-                                        <span style="color: var(--ink-muted); font-size: 12px;">-</span>
                                     @endif
                                 </td>
                             @endif

@@ -35,4 +35,59 @@ class Format
 
         return $names[$bulan] ?? (string) $bulan;
     }
+
+    public static function terbilang(float|int|string|null $amount): string
+    {
+        $value = (int) round(abs((float) ($amount ?? 0)));
+        if ($value === 0) {
+            return 'NOL RUPIAH';
+        }
+
+        $prefix = (float) ($amount ?? 0) < 0 ? 'MINUS ' : '';
+
+        return $prefix . trim(self::terbilangInt($value)) . ' RUPIAH';
+    }
+
+    private static function terbilangInt(int $n): string
+    {
+        $units = ['', 'SATU', 'DUA', 'TIGA', 'EMPAT', 'LIMA', 'ENAM', 'TUJUH', 'DELAPAN', 'SEMBILAN', 'SEPULUH', 'SEBELAS'];
+
+        if ($n < 12) {
+            return $units[$n];
+        }
+        if ($n < 20) {
+            return self::terbilangInt($n - 10) . ' BELAS';
+        }
+        if ($n < 100) {
+            $rem = $n % 10;
+            return self::terbilangInt(intdiv($n, 10)) . ' PULUH' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+        }
+        if ($n < 200) {
+            $rem = $n - 100;
+            return 'SERATUS' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+        }
+        if ($n < 1000) {
+            $rem = $n % 100;
+            return self::terbilangInt(intdiv($n, 100)) . ' RATUS' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+        }
+        if ($n < 2000) {
+            $rem = $n - 1000;
+            return 'SERIBU' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+        }
+        if ($n < 1000000) {
+            $rem = $n % 1000;
+            return self::terbilangInt(intdiv($n, 1000)) . ' RIBU' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+        }
+        if ($n < 1000000000) {
+            $rem = $n % 1000000;
+            return self::terbilangInt(intdiv($n, 1000000)) . ' JUTA' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+        }
+        if ($n < 1000000000000) {
+            $rem = $n % 1000000000;
+            return self::terbilangInt(intdiv($n, 1000000000)) . ' MILIAR' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+        }
+
+        $rem = $n % 1000000000000;
+        return self::terbilangInt(intdiv($n, 1000000000000)) . ' TRILIUN' . ($rem ? ' ' . self::terbilangInt($rem) : '');
+    }
 }

@@ -6,8 +6,10 @@ use App\Models\KasAccount;
 use App\Models\KategoriTransaksi;
 use App\Models\Transaksi;
 use App\Services\KeuanganService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -215,6 +217,18 @@ class TransaksiController extends Controller
         $transaksi->delete();
 
         return back()->with('success', "Transaksi {$nomor} berhasil dihapus.");
+    }
+
+    public function kwitansi(Transaksi $transaksi): Response
+    {
+        $transaksi->load(['kasAccount', 'kategori', 'user']);
+
+        $pdf = Pdf::loadView('transaksi.kwitansi-pdf', compact('transaksi'))
+            ->setPaper('a4', 'portrait');
+
+        $safeNomor = preg_replace('/[^a-zA-Z0-9_-]+/', '-', strtolower($transaksi->nomor_bukti));
+
+        return $pdf->download("kwitansi-{$safeNomor}.pdf");
     }
 
     private function ensureDebetAllowedOnKas(string $jenis, KasAccount $kasAccount): void

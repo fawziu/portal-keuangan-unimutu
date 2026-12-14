@@ -305,4 +305,54 @@ class PortalKeuanganTest extends TestCase
             $this->assertStringStartsWith('PK', $xlsxContent);
         }
     }
+
+    public function test_terbilang_and_kwitansi_pdf_download_for_kredit_and_debet(): void
+    {
+        $this->assertSame('NOL RUPIAH', \App\Support\Format::terbilang(0));
+        $this->assertSame('SEBELAS RUPIAH', \App\Support\Format::terbilang(11));
+        $this->assertSame('SERIBU RUPIAH', \App\Support\Format::terbilang(1000));
+        $this->assertSame('TIGA JUTA DUA RATUS LIMA PULUH RIBU RUPIAH', \App\Support\Format::terbilang(3250000));
+        $this->assertSame('SATU MILIAR RUPIAH', \App\Support\Format::terbilang(1000000000));
+
+        $katKredit = KategoriTransaksi::where('jenis', 'kredit')->firstOrFail();
+        $katDebet = KategoriTransaksi::where('jenis', 'debet')->firstOrFail();
+
+        $this->actingAs($this->bendahara)->post('/transaksi', [
+            'tanggal' => now()->toDateString(),
+            'kas_account_id' => $this->kasLokal->id,
+            'kategori_id' => $katKredit->id,
+            'jenis' => 'kredit',
+            'nominal' => 3250000,
+            'uraian' => 'Biaya SPP Semester III',
+            'pihak_terkait' => 'Ayu Ulan Sari Kokop',
+        ])->assertRedirect('/transaksi/kredit');
+
+        $this->actingAs($this->bendahara)->post('/transaksi', [
+            'tanggal' => now()->toDateString(),
+            'kas_account_id' => $this->kasLokal->id,
+            'kategori_id' => $katDebet->id,
+            'jenis' => 'debet',
+            'nominal' => 750000,
+            'uraian' => 'Pembelian ATK Kantor',
+            'pihak_terkait' => 'CV Bintang Bintuni',
+        ])->assertRedirect('/transaksi/debet');
+
+        $kreditTrx = Transaksi::where('uraian', 'Biaya SPP Semester III')->firstOrFail();
+        $debetTrx = Transaksi::where('uraian', 'Pembelian ATK Kantor')->firstOrFail();
+
+        // Kas Lokal lists Kwitansi PDF buttons for both mutations
+        $this->actingAs($this->bendahara)
+            ->get('/kas-lokal')
+            ->assertOk()
+            ->assertSee('Kwitansi PDF')
+            ->assertSee(route('transaksi.kwitansi', $kreditTrx))
+            ->assertSee(route('transaksi.kwitansi', $debetTrx));
+
+        foreach ([$kreditTrx, $debetTrx] as $trx) {
+            $res = $this->actingAs($this->bendahara)->get(route('transaksi.kwitansi', $trx));
+            $res->assertOk();
+            $this->assertStringContainsString('attachment', (string) $res->headers->get('content-disposition'));
+            $this->assertStringStartsWith('%PDF', $res->getContent());
+        }
+    }
 }

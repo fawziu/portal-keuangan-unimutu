@@ -99,6 +99,7 @@
                         <th class="num">Kredit (Masuk)</th>
                         <th class="num">Debet (Keluar)</th>
                         <th class="num">Saldo Berjalan</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -122,10 +123,13 @@
                                 {{ $row->jenis === 'debet' ? $fmt::rupiah($row->nominal) : '-' }}
                             </td>
                             <td class="num" style="font-weight: 700;">{{ $fmt::rupiah($row->saldo_berjalan) }}</td>
+                            <td style="white-space: nowrap;">
+                                <a href="{{ route('transaksi.kwitansi', $row) }}" class="btn btn-gold btn-sm">Kwitansi PDF</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; padding: 28px; color: var(--ink-muted);">
+                            <td colspan="9" style="text-align: center; padding: 28px; color: var(--ink-muted);">
                                 Tidak ada data transaksi pada Buku Kas Umum.
                             </td>
                         </tr>
@@ -137,6 +141,7 @@
                         <td class="num" style="color: var(--kredit-color);">{{ $fmt::rupiah($bku['total_kredit']) }}</td>
                         <td class="num" style="color: var(--debet-color);">{{ $fmt::rupiah($bku['total_debet']) }}</td>
                         <td class="num">{{ $fmt::rupiah($bku['saldo_akhir']) }}</td>
+                        <td></td>
                     </tr>
                 </tfoot>
             </table>
