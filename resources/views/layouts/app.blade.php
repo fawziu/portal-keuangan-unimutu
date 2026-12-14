@@ -74,12 +74,6 @@
             @if($user)
                 <div class="user-badge-name">{{ $user->name }}</div>
                 <div class="user-badge-role">{{ $user->roleLabel() }} @if($user->jabatan) · {{ $user->jabatan }} @endif</div>
-                <form action="{{ route('logout') }}" method="POST" style="margin-top: 10px;">
-                    @csrf
-                    <button type="submit" class="btn btn-outline btn-sm" style="width: 100%; background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.22);">
-                        Keluar dari Portal
-                    </button>
-                </form>
             @endif
         </div>
     </aside>

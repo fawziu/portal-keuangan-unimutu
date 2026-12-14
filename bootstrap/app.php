@@ -13,7 +13,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        $middleware->prependToPriorityList(
+            \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            \App\Http\Middleware\AutoLoginBendahara::class,
+        );
         $middleware->alias([
+            'auto.bendahara' => \App\Http\Middleware\AutoLoginBendahara::class,
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
     })

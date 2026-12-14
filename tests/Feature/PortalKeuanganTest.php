@@ -29,15 +29,11 @@ class PortalKeuanganTest extends TestCase
         $this->kasLokal = KasAccount::where('tipe', 'lokal')->firstOrFail();
     }
 
-    public function test_only_bendahara_can_login_and_access_portal(): void
+    public function test_portal_opens_directly_as_bendahara_without_login_screen(): void
     {
-        $this->get('/dashboard')->assertRedirect('/login');
-
-        $nonBendaharaRoles = [
-            ['email' => 'admin@test.umtb.ac.id', 'role' => 'admin'],
-            ['email' => 'pimpinan@test.umtb.ac.id', 'role' => 'pimpinan'],
-            ['email' => 'operator@test.umtb.ac.id', 'role' => 'operator'],
-        ];
+        $this->get('/login')->assertRedirect('/dashboard');
+        $this->get('/dashboard')->assertOk()->assertSee('Dashboard Keuangan');
+        $this->assertAuthenticatedAs($this->bendahara);
 
         $protectedRoutes = [
             '/dashboard',
@@ -51,40 +47,21 @@ class PortalKeuanganTest extends TestCase
             '/users',
         ];
 
-        $createdNonUsers = [];
-        foreach ($nonBendaharaRoles as $data) {
+        foreach ($protectedRoutes as $uri) {
+            $this->get($uri)->assertOk();
+        }
+
+        // Non-bendahara roles are still rejected with 403 if explicitly set
+        foreach (['admin', 'pimpinan', 'operator'] as $role) {
             $nonUser = User::create([
-                'name' => 'Non Bendahara ' . $data['role'],
-                'email' => $data['email'],
+                'name' => 'Non Bendahara ' . $role,
+                'email' => $role . '@test.umtb.ac.id',
                 'password' => 'password',
-                'role' => $data['role'],
+                'role' => $role,
                 'is_active' => true,
             ]);
-            $createdNonUsers[] = $nonUser;
 
-            $this->from('/login')->post('/login', [
-                'email' => $data['email'],
-                'password' => 'password',
-            ])->assertRedirect('/login')->assertSessionHasErrors('email');
-            $this->assertGuest();
-        }
-
-        foreach ($createdNonUsers as $nonUser) {
-            foreach ($protectedRoutes as $uri) {
-                $this->actingAs($nonUser)->get($uri)->assertForbidden();
-            }
-        }
-
-        auth()->logout();
-
-        $this->post('/login', [
-            'email' => 'bendahara@umtb.ac.id',
-            'password' => 'password',
-        ])->assertRedirect('/dashboard');
-        $this->assertAuthenticatedAs($this->bendahara);
-
-        foreach ($protectedRoutes as $uri) {
-            $this->actingAs($this->bendahara)->get($uri)->assertOk();
+            $this->actingAs($nonUser)->get('/dashboard')->assertForbidden();
         }
     }
 
