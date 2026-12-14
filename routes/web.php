@@ -17,7 +17,7 @@ Route::get('/login', fn () => redirect()->route('dashboard'))->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware(['auto.bendahara', 'auth', 'role:bendahara'])->group(function () {
+Route::middleware(['auto.bendahara', 'role:bendahara'])->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'));
 
     // Dashboard Keuangan

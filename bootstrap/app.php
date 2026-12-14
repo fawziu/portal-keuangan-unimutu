@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
             \App\Http\Middleware\AutoLoginBendahara::class,
         );
+        $middleware->prependToPriorityList(
+            \App\Http\Middleware\RoleMiddleware::class,
+            \App\Http\Middleware\AutoLoginBendahara::class,
+        );
         $middleware->alias([
             'auto.bendahara' => \App\Http\Middleware\AutoLoginBendahara::class,
             'role' => \App\Http\Middleware\RoleMiddleware::class,

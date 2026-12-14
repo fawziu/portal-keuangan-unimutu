@@ -13,7 +13,7 @@ class RoleMiddleware
         $user = $request->user();
 
         if (! $user) {
-            return redirect()->route('login');
+            abort(503, 'Akun Bendahara belum tersedia di database.');
         }
 
         if (! $user->is_active) {
