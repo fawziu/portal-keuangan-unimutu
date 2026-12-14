@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
         User::firstOrCreate(
             ['email' => 'bendahara@umtb.ac.id'],
             [
-                'name' => 'Hj. Siti Rahmawati, S.E.',
+                'name' => 'Asep Suryadi',
                 'password' => 'password',
                 'role' => 'bendahara',
                 'jabatan' => 'Bendahara Universitas',

@@ -326,7 +326,7 @@
             Teluk Bintuni, {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('d F Y') }}<br>
             <strong>Bendahara Universitas</strong>
             <div class="sign-space"></div>
-            ( ................................................... )
+            <strong>( {{ auth()->user()->name ?? 'Asep Suryadi' }} )</strong>
         </td>
     </tr>
 </table>

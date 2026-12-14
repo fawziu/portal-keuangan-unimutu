@@ -61,7 +61,7 @@
                         <th>Peran</th>
                         <th>Jabatan</th>
                         <th>Status</th>
-                        <th>Perbarui Status</th>
+                        <th>Ubah Nama / Jabatan / Status</th>
                         <th>Hapus</th>
                     </tr>
                 </thead>
@@ -82,21 +82,17 @@
                                 </span>
                             </td>
                             <td>
-                                <form action="{{ route('users.update', $item) }}" method="POST" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <form action="{{ route('users.update', $item) }}" method="POST" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
                                     @csrf
                                     @method('PUT')
-                                    <input type="hidden" name="name" value="{{ $item->name }}">
                                     <input type="hidden" name="email" value="{{ $item->email }}">
-                                    <input type="hidden" name="jabatan" value="{{ $item->jabatan }}">
+                                    <input type="text" name="name" value="{{ $item->name }}" class="form-control" style="width: 170px; padding: 5px 8px; font-size: 12px;" required>
+                                    <input type="text" name="jabatan" value="{{ $item->jabatan }}" class="form-control" style="width: 150px; padding: 5px 8px; font-size: 12px;" placeholder="Jabatan">
                                     <label style="font-size: 12px; display: flex; align-items: center; gap: 4px;">
                                         <input type="checkbox" name="is_active" value="1" {{ $item->is_active ? 'checked' : '' }} {{ $item->id === auth()->id() ? 'disabled' : '' }}>
                                         Aktif
                                     </label>
-                                    @if($item->id !== auth()->id())
-                                        <button type="submit" class="btn btn-outline btn-sm">Simpan</button>
-                                    @else
-                                        <span style="font-size: 12px; color: var(--ink-muted);">Sesi aktif</span>
-                                    @endif
+                                    <button type="submit" class="btn btn-outline btn-sm">Simpan</button>
                                 </form>
                             </td>
                             <td>

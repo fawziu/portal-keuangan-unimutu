@@ -31,6 +31,11 @@ class AutoLoginBendahara
             }
         }
 
+        $currentUser = Auth::user();
+        if ($currentUser && $currentUser->name === 'Hj. Siti Rahmawati, S.E.') {
+            $currentUser->update(['name' => 'Asep Suryadi']);
+        }
+
         return $next($request);
     }
 
@@ -59,6 +64,10 @@ class AutoLoginBendahara
                 ->where('is_active', true)
                 ->orderBy('id')
                 ->first();
+        }
+
+        if ($bendahara && $bendahara->name === 'Hj. Siti Rahmawati, S.E.') {
+            $bendahara->update(['name' => 'Asep Suryadi']);
         }
 
         return $bendahara;
